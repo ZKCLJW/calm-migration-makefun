@@ -7,8 +7,8 @@ Writes to $MAKEFUN_OUTPUT_DIR/entry.txt when set, otherwise to
 import os
 
 LINE = (
-    "Friday, 6pm \u2014 backup's done, rollback's tested, and I'll be watching "
-    "every row: this migration is fifteen quiet minutes, then we all go home."
+    "Friday, 6pm \u2014 snapshot's ten minutes old, rollback rehearsed twice, "
+    "and I'm watching every row: fifteen quiet minutes, then we all go home."
 )
 
 
