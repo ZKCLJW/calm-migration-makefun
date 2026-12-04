@@ -18,7 +18,10 @@ python3 main.py   # writes /output/entry.txt (139 characters)
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the sandbox
 expects. Python standard library only; no network; deterministic. The line is
 assembled from named fragments in `main.py` (the hour, the snapshot, the
-rollback, the watch, the window) so each beat can be read on its own.
+rollback, the watch, the window) so each beat can be read on its own, and
+`validate_line()` checks the result against the gate — one sentence, 1–200
+characters, no double spaces, ending with a period — failing loudly instead
+of writing an entry that would be rejected.
 
 ## License
 

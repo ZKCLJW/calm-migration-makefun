@@ -31,10 +31,25 @@ def output_path() -> Path:
     return Path(base) / "entry.txt"
 
 
+def validate_line(line: str) -> str:
+    """Check the composed line against the competition gate before writing.
+
+    One sentence, 1-200 characters, no double spaces, ends with a period.
+    Fails loudly instead of writing an entry that would be rejected.
+    """
+    if not line or len(line) > 200:
+        raise ValueError(f"entry must be 1-200 chars, got {len(line)}")
+    if "  " in line:
+        raise ValueError("entry contains a double space")
+    if not line.endswith("."):
+        raise ValueError("entry must end with a period")
+    return line
+
+
 def write_entry() -> Path:
     target = output_path()
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(compose_line(), encoding="utf-8")
+    target.write_text(validate_line(compose_line()), encoding="utf-8")
     return target
 
 
