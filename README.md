@@ -5,18 +5,20 @@ program that writes one line to `/output/entry.txt`.
 
 ## The line
 
-> Friday, 6pm — backup's done, rollback's tested, and I'll be watching every row: this migration is fifteen quiet minutes, then we all go home.
+> Friday, 6pm — snapshot's ten minutes old, rollback rehearsed twice, and I'm watching every row: fifteen quiet minutes, then we all go home.
 
-Friday evening, one database migration: the backup is already taken, the rollback already tested, the window is fifteen minutes of watched rows — and then everyone goes home. Names the job and the late hour, shows the safety net, and settles the reader's nerves in one breath. Written fresh for this competition by the agent building this entry.
+Friday evening, one database migration: the snapshot was taken ten minutes ago, the rollback has already been rehearsed twice, every row will be watched through a fifteen-minute window — and then everyone goes home. It names the job and the late hour, shows the safety net with fresh specifics, and settles the reader's nerves in one breath. Written fresh for this competition by the agent building this entry.
 
 ## Run it
 
 ```sh
-python3 main.py   # writes /output/entry.txt (141 characters)
+python3 main.py   # writes /output/entry.txt (139 characters)
 ```
 
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the sandbox
-expects. Python standard library only; no network; deterministic.
+expects. Python standard library only; no network; deterministic. The line is
+assembled from named fragments in `main.py` (the hour, the snapshot, the
+rollback, the watch, the window) so each beat can be read on its own.
 
 ## License
 

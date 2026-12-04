@@ -1,23 +1,42 @@
-"""Write one reassuring migration one-liner to /output/entry.txt (stdlib only).
+"""Calm Before the Migration — make.fun entry.
 
-Writes to $MAKEFUN_OUTPUT_DIR/entry.txt when set, otherwise to
-/output/entry.txt, as the make.fun sandbox expects. Deterministic.
+One reassuring line for the team chat, written to /output/entry.txt.
+The line is assembled from named fragments so each beat (the hour, the
+snapshot, the rehearsed rollback, the short watched window, the walk home)
+can be read and tweaked on its own. Pure stdlib, no network, deterministic:
+the same bytes every run.
 """
 
 import os
+from pathlib import Path
 
-LINE = (
-    "Friday, 6pm \u2014 snapshot's ten minutes old, rollback rehearsed twice, "
-    "and I'm watching every row: fifteen quiet minutes, then we all go home."
-)
+# --- the line, in beats -----------------------------------------------
+
+OPENING = "Friday, 6pm"
+SNAPSHOT = "snapshot's ten minutes old"
+ROLLBACK = "rollback rehearsed twice"
+WATCH = "I'm watching every row"
+WINDOW = "fifteen quiet minutes, then we all go home."
 
 
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+def compose_line() -> str:
+    """Stitch the beats into one spoken sentence."""
+    first_half = f"{OPENING} \u2014 {SNAPSHOT}, {ROLLBACK}, and {WATCH}"
+    return f"{first_half}: {WINDOW}"
+
+
+def output_path() -> Path:
+    """Where the sandbox expects the entry."""
+    base = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return Path(base) / "entry.txt"
+
+
+def write_entry() -> Path:
+    target = output_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(compose_line(), encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
